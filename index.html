@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>উপসহকারী কৃষি কর্মকর্তার পাক্ষিক ভ্রমনসূচী (মোবাইল ও পিসি - A4 ল্যান্ডস্কেপ লক)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2ee;
+      --surface: #ffffff;
+      --primary: #1b5e20;
+      --primary-dark: #0f3d13;
+      --primary-light: #e8f5e9;
+      --accent: #2e7d32;
+      --border: #cbd5e1;
+      --ink: #111827;
+      --muted: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .topbar p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.92;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-pdf {
+      background: #ffca28;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-toggle-sec {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-apply {
+      background: var(--accent);
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-add-col {
+      background: #1565c0;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-del-col {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      border: 1px solid #fca5a5;
+    }
+
+    .btn-highlight {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-merge {
+      background: #1d4ed8;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-unmerge {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+
+
+    .zoom-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-zoom {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .merge-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .merge-status {
+      font-weight: 600;
+      color: #0c4a6e;
+    }
+
+    .merge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .layout {
+      max-width: 1560px;
+      margin: 12px auto;
+      padding: 0 12px 24px;
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    @media (max-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar h1 {
+        font-size: 0.95rem;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 16px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    @media (min-width: 1025px) {
+      input, select, textarea {
+        font-size: 0.88rem;
+        padding: 7px 9px;
+      }
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    .col-card,
+    .group-card {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .col-card-head,
+    .group-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .hidden-section {
+      display: none !important;
+    }
+
+    .preview-scroll {
+      overflow-x: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      background: #dfe5df;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    @media (min-width: 1280px) {
+      .preview-scroll {
+        align-items: center;
+      }
+    }
+
+    .preview-zoom-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transform-origin: top left;
+      transition: transform 0.15s ease;
+    }
+
+    .a4-landscape {
+      width: 297mm;
+      height: 210mm;
+      min-width: 297mm;
+      max-width: 297mm;
+      background: #ffffff;
+      color: #000000;
+      padding: 0.5in 0.5in 0.35in 0.5in;
+      border: 1px solid #999;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .sheet-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .sheet-meta-grid {
+      width: 100%;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .meta-line {
+      display: grid;
+      grid-template-columns: 1.55fr 1.15fr 0.9fr;
+      align-items: center;
+      gap: 6px;
+      padding: 1px 2px;
+    }
+
+    .meta-line .right-align {
+      text-align: right;
+    }
+
+    .meta-line .center-align {
+      text-align: center;
+    }
+
+    .week-heading-cell {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 2.5px 4px !important;
+      background: #ffffff;
+    }
+
+    .tour-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11px;
+      line-height: 1.15;
+    }
+
+    .tour-table th,
+    .tour-table td {
+      border: 1.1px solid #000;
+      padding: 1.5px 2.5px;
+      vertical-align: middle;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .tour-table th {
+      text-align: center;
+      font-weight: 700;
+      background: #ffffff;
+    }
+
+    .th-slot {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1.5px 2px !important;
+    }
+
+    .th-sub {
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.12;
+      padding: 1.5px 1.5px !important;
+    }
+
+    .topic-cell {
+      padding: 4px 10px !important;
+      font-size: 12px;
+      line-height: 1.13;
+      white-space: pre-line;
+    }
+
+    .narrow-cell {
+      text-align: center;
+      font-size: 10.5px;
+      line-height: 1.12;
+      padding: 1.5px 1.5px !important;
+    }
+
+    .group-cell {
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.12;
+      padding: 1.5px 1.5px !important;
+    }
+
+    .group-title-14 {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.15;
+      display: inline-block;
+    }
+
+    .merged-activity {
+      text-align: center;
+      font-size: 14px !important;
+      font-weight: 700;
+      padding: 3px 6px !important;
+    }
+
+    .merged-holiday {
+      text-align: center;
+      font-size: 14px !important;
+      font-weight: 700;
+      padding: 4.5px 6px !important;
+    }
+
+    .merged-row-14 {
+      text-align: center !important;
+      font-size: 14px !important;
+      font-weight: 700;
+      padding: 3px 6px !important;
+    }
+
+    .sig-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 12px;
+      padding: 0 24px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    body.show-edit-hints [contenteditable="true"] {
+      background-color: rgba(254, 249, 195, 0.28);
+    }
+
+    [contenteditable="true"]:hover {
+      background-color: rgba(224, 242, 254, 0.65) !important;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:focus {
+      background-color: #fef08a !important;
+      box-shadow: inset 0 0 0 1.5px #0284c7;
+      border-radius: 2px;
+    }
+
+    .active-merge-target {
+      box-shadow: inset 0 0 0 2px #1d4ed8 !important;
+      background-color: rgba(219, 234, 254, 0.65) !important;
+    }
+
+
+
+    .holiday-box {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+
+    .holiday-item-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .btn-add-holiday {
+      background: #ea580c;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-del-holiday {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      border: 1px solid #fca5a5;
+    }
+
+    .row-cutpaste-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .row-cutpaste-status {
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    .row-cutpaste-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-row-select {
+      background: #047857;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-row-cut {
+      background: #dc2626;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-row-paste {
+      background: #2563eb;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-row-clear {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    tr.selected-schedule-row > td:not(.date-col-protected) {
+      background-color: rgba(209, 250, 229, 0.72) !important;
+      box-shadow: inset 0 1.5px 0 #059669, inset 0 -1.5px 0 #059669;
+    }
+
+    tr.selected-schedule-row > td.date-col-protected {
+      opacity: 0.9;
+    }
+
+    @media print {
+  
+    .holiday-box {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      border-radius: 8px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+
+    .holiday-item-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .btn-add-holiday {
+      background: #ea580c;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-del-holiday {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      border: 1px solid #fca5a5;
+    }
+
+    .row-cutpaste-toolbar {
+        display: none !important;
+      }
+      tr.selected-schedule-row > td {
+        background-color: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+
+    body.printing-only .row-cutpaste-toolbar,
+    body.printing-only .topbar,
+    body.printing-only .input-column,
+    body.printing-only .preview-header-bar,
+    body.printing-only .merge-toolbar,
+    body.printing-only .zoom-toolbar {
+      display: none !important;
+    }
+
+    body.printing-only .layout {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: none !important;
+    }
+
+    body.printing-only .preview-panel {
+      display: block !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      background: #fff !important;
+    }
+
+    body.printing-only .preview-scroll {
+      display: block !important;
+      background: #fff !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+
+    body.printing-only .preview-zoom-wrapper {
+      transform: none !important;
+      width: 100% !important;
+      height: auto !important;
+      display: block !important;
+    }
+
+    body.printing-only .a4-landscape {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: visible !important;
+    }
+
+    body.printing-only .page-1 {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    body.printing-only .page-2 {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0.5in 0.5in 0.4in 0.5in;
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0.5in 0.5in 0.4in 0.5in;
+      }
+
+      html, body {
+        width: 297mm !important;
+        min-width: 297mm !important;
+        max-width: 297mm !important;
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar,
+      .input-column,
+      .preview-header-bar,
+      .row-cutpaste-toolbar,
+      .merge-toolbar,
+      .zoom-toolbar {
+        display: none !important;
+      }
+
+      .layout {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+
+      .preview-panel {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .preview-scroll {
+        display: block !important;
+        background: #fff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .preview-zoom-wrapper {
+        transform: none !important;
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+
+      .a4-landscape {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .page-1 {
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .page-2 {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .topic-cell {
+        font-size: 12px !important;
+        line-height: 1.12 !important;
+        padding: 3.5px 9px !important;
+      }
+
+      .narrow-cell,
+      .group-cell {
+        font-size: 10.5px;
+        line-height: 1.12;
+        padding: 1.5px 1.5px !important;
+      }
+
+      .group-title-14 {
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        line-height: 1.15 !important;
+      }
+
+      .merged-activity,
+      .merged-holiday,
+      .merged-row-14 {
+        font-size: 14px !important;
+        font-weight: 700 !important;
+      }
+
+      [contenteditable="true"],
+      .active-merge-target {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="show-edit-hints">
+  <header class="topbar">
+    <div>
+      <h1>উপসহকারী কৃষি কর্মকর্তার পাক্ষিক ভ্রমনসূচী</h1>
+      <p>মোবাইল ও পিসি ফ্রেন্ডলি • A4 ল্যান্ডস্কেপ লক</p>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-secondary" onclick="loadSampleData()">নমুনা তথ্য</button>
+      <button type="button" class="btn-secondary" onclick="clearAllFields()">নতুন ফর্ম</button>
+      <button type="button" class="btn-pdf" onclick="triggerCleanPrint()">PDF / প্রিন্ট</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-column">
+      <h2 class="panel-title">১. কর্মকর্তা, মাস ও পক্ষের তথ্য</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="saoName">উপসহকারী কৃষি কর্মকর্তার নাম</label>
+          <input id="saoName" type="text" placeholder="কর্মকর্তার নাম লিখুন" value="" oninput="saveAndRender()" />
+        </div>
+        <div class="field">
+          <label for="mobileNo">মোবাইল নম্বর</label>
+          <input id="mobileNo" type="tel" placeholder="মোবাইল নম্বর লিখুন" value="" oninput="saveAndRender()" />
+        </div>
+        <div class="field">
+          <label for="unionName">ইউনিয়ন</label>
+          <input id="unionName" type="text" placeholder="ইউনিয়নের নাম লিখুন" value="" oninput="saveAndRender()" />
+        </div>
+        <div class="field">
+          <label for="blockName">ব্লক</label>
+          <input id="blockName" type="text" placeholder="ব্লকের নাম লিখুন" value="" oninput="saveAndRender()" />
+        </div>
+        <div class="field">
+          <label for="monthName">মাস</label>
+          <select id="monthName" onchange="onDateConfigChange()">
+            <option value="জানুয়ারি">জানুয়ারি</option>
+            <option value="ফেব্রুয়ারি">ফেব্রুয়ারি</option>
+            <option value="মার্চ">মার্চ</option>
+            <option value="এপ্রিল">এপ্রিল</option>
+            <option value="মে">মে</option>
+            <option value="জুন">জুন</option>
+            <option value="জুলাই">জুলাই</option>
+            <option value="আগস্ট">আগস্ট</option>
+            <option value="সেপ্টেম্বর">সেপ্টেম্বর</option>
+            <option value="অক্টোবর">অক্টোবর</option>
+            <option value="নভেম্বর">নভেম্বর</option>
+            <option value="ডিসেম্বর" selected>ডিসেম্বর</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fortnight">পক্ষ</label>
+          <select id="fortnight" onchange="onDateConfigChange()">
+            <option value="১ম" selected>১ম</option>
+            <option value="২য়">২য়</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="yearText">বছর</label>
+          <input id="yearText" type="text" value="২০২৬" oninput="onDateConfigChange()" />
+        </div>
+        <div class="field">
+          <label for="dateRange">তারিখ সীমা</label>
+          <input id="dateRange" type="text" value="০১/১২/২০২৬ - ১৫/১২/২০২৬" oninput="saveAndRender()" />
+        </div>
+      </div>
+
+      <h2 class="panel-title" style="margin-top: 14px;">
+        <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span>কলাম কমানো ও বাড়ানো (<span id="colCountBn">৬</span>টি)</span>
+          <button type="button" id="toggleColSectionBtn" class="btn-toggle-sec" onclick="toggleColumnSection()">হাইড করুন</button>
+        </span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" style="color:#111827; border-color:#cbd5e1; background:#f1f5f9; padding:5px 9px; font-size:0.78rem;" onclick="resetColumns()">ডিফল্ট ৬ কলাম</button>
+          <button type="button" class="btn-add-col" onclick="addColumn()">+ কলাম যোগ করুন</button>
+        </div>
+      </h2>
+      <div id="columnsSectionBody">
+        <div id="columnsManagerList"></div>
+      </div>
+
+      <h2 class="panel-title" style="margin-top: 14px;">
+        <span>সরকারি ছুটি ব্যবস্থাপনা (১/২/৩ বা ততোধিক দিন)</span>
+      </h2>
+      <div class="holiday-box">
+        <div style="font-size:0.78rem; color:#9a3412; margin-bottom:7px; font-weight:600;">
+          পক্ষে যেকোনো ১, ২ বা ৩+ দিনের ছুটি যুক্ত করুন—নিয়মিত কর্মসূচি ও গ্রুপ সিরিয়াল অটো ঠিক থাকবে
+        </div>
+        <div id="holidaysListContainer"></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" class="btn-add-holiday" onclick="addHolidayEntry()">+ ছুটির তারিখ যোগ করুন</button>
+          <button type="button" class="btn-secondary" style="color:#111827; border-color:#cbd5e1; background:#f1f5f9; padding:5px 9px; font-size:0.78rem;" onclick="clearExtraHolidays()">অতিরিক্ত ছুটি মুছুন</button>
+        </div>
+      </div>
+
+      <h2 class="panel-title" style="margin-top: 14px;">
+        <span>২. আলোচ্য বিষয় ও অন্যান্য স্লট</span>
+      </h2>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="masterTopic">আলোচ্য বিষয়</label>
+          <textarea id="masterTopic" oninput="onMasterTopicInput()" onchange="onMasterTopicInput()" onpaste="setTimeout(onMasterTopicInput, 10)">১। বীজ শোধন নিয়ে আলোচনা।
+২। সরিষা চাষ ও সার ব্যবস্থাপনা নিয়ে আলোচনা।
+৩। মসুর চাষ ও সার ব্যবস্থাপনা নিয়ে আলোচনা।
+৪। গমের জাত, চাষ পদ্ধতি ও সার ব্যবস্থাপনা নিয়ে আলোচনা
+৫। শাক-সবজির যত্ন ও পরিচর্যা।</textarea>
+        </div>
+        <div class="field full">
+          <label for="slot3Text">অফিস / অবস্থান স্লটের বিবরণ</label>
+          <input id="slot3Text" type="text" value="কৃষি পরামর্শ কেন্দ্রে অবস্থান" oninput="saveAndRender()" />
+        </div>
+        <div class="field full">
+          <label for="tueActivity">সোমবারের কার্যক্রম</label>
+          <input id="tueActivity" type="text" value="ইউডিসি, কৃষক সভা/প্রদর্শনী স্থাপন, পরিদর্শন / কৃষি পরামর্শ কেন্দ্র" oninput="onMondayActivityInput()" />
+        </div>
+        <div class="field full">
+          <label for="wedActivity">মঙ্গলবারের কার্যক্রম</label>
+          <input id="wedActivity" type="text" value="উপজেলা কৃষি অফিসে সাপ্তাহিক প্রশিক্ষণ/অধিবেশন/কনফারেন্স" oninput="onTuesdayActivityInput()" onchange="onTuesdayActivityInput()" />
+        </div>
+      </div>
+
+      <h2 class="panel-title" style="margin-top: 14px;">
+        <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span>৩. কৃষক গ্রুপসমূহ (গ্রুপ ১ – ১২)</span>
+          <button type="button" id="toggleGroupSectionBtn" class="btn-toggle-sec" onclick="toggleGroupSection()">হাইড করুন</button>
+        </span>
+      </h2>
+      <div id="groupsSectionBody">
+        <div id="groupsInputList"></div>
+      </div>
+
+      <h2 class="panel-title" style="margin-top: 14px;">৪. স্বাক্ষর অংশ (২য় পাতার নিচে)</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="leftSig">বাম পাশের স্বাক্ষর</label>
+          <input id="leftSig" type="text" value="অনুমোদনকারী কর্মকর্তার স্বাক্ষর" oninput="saveAndRender()" />
+        </div>
+        <div class="field">
+          <label for="rightSig">ডান পাশের স্বাক্ষর</label>
+          <input id="rightSig" type="text" value="এসএএও এর স্বাক্ষর ও তারিখ" oninput="saveAndRender()" />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-title preview-header-bar">
+        <span>প্রিভিউ (A4 ল্যান্ডস্কেপ): ঘরে ট্যাপ করে সরাসরি এডিট করুন</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-highlight" onclick="toggleEditHints()">এডিট হাইলাইট</button>
+          <button type="button" id="btnUndo" class="btn-secondary" style="color:#111827; border-color:#cbd5e1; background:#f1f5f9; padding:5px 10px; font-size:0.8rem;" onclick="undoAction()" disabled>↶ আনডু</button>
+          <button type="button" id="btnRedo" class="btn-secondary" style="color:#111827; border-color:#cbd5e1; background:#f1f5f9; padding:5px 10px; font-size:0.8rem;" onclick="redoAction()" disabled>↷ রিডু</button>
+          <button type="button" class="btn-secondary" style="color:#111827; border-color:#cbd5e1; background:#f1f5f9; padding:5px 10px; font-size:0.8rem;" onclick="resetCustomCells()">রিসেট</button>
+          <button type="button" class="btn-pdf" onclick="triggerCleanPrint()">PDF / প্রিন্ট</button>
+        </div>
+      </div>
+
+      <div class="zoom-toolbar">
+        <span style="font-weight:600; color:#334155;">প্রিভিউ জুম: <span id="zoomPercentText">১০০%</span></span>
+        <div class="zoom-controls">
+          <button type="button" class="btn-zoom" onclick="changeZoom(-0.1)">−</button>
+          <button type="button" class="btn-zoom" onclick="fitPreviewToScreen()">ফিট স্ক্রিন</button>
+          <button type="button" class="btn-zoom" onclick="changeZoom(0.1)">+</button>
+          <button type="button" class="btn-zoom" onclick="setZoom(1)">১০০%</button>
+        </div>
+      </div>
+
+      <div id="previewContainer" class="preview-scroll"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'sao_tour_schedule_blank_template_v1';
+    const LEGACY_STORAGE_KEY = 'sao_tour_schedule_v16_a4_landscape';
+
+    const defaultTopic = `১। বীজ শোধন নিয়ে আলোচনা।
+২। সরিষা চাষ ও সার ব্যবস্থাপনা নিয়ে আলোচনা।
+৩। মসুর চাষ ও সার ব্যবস্থাপনা নিয়ে আলোচনা।
+৪। গমের জাত, চাষ পদ্ধতি ও সার ব্যবস্থাপনা নিয়ে আলোচনা
+৫। শাক-সবজির যত্ন ও পরিচর্যা।`;
+
+    const defaultColumns = [
+      { id: 'c1', type: 'date', topHeader: 'বার ও তারিখ', subHeader: '', width: 7 },
+      { id: 'c2', type: 'group_morning', topHeader: 'কৃষকের গ্রুপের নম্বর, নাম\nঠিকানা ও মোবাইল নম্বর', subHeader: '', width: 10.5 },
+      { id: 'c3', type: 'topic_morning', topHeader: '৯:০০ - ১২:০০', subHeader: 'কৃষক গ্রুপে আলোচ্য বিষয়', width: 32 },
+      { id: 'c4', type: 'group_noon', topHeader: 'কৃষকের গ্রুপের নম্বর, নাম\nঠিকানা ও মোবাইল নম্বর', subHeader: '', width: 10.5 },
+      { id: 'c5', type: 'topic_noon', topHeader: '১২:০০ - ৩:০০', subHeader: 'কৃষক গ্রুপে আলোচ্য বিষয়', width: 32 },
+      { id: 'c6', type: 'office', topHeader: '৩:০০ - ৪:০০', subHeader: 'কৃষি তথ্য ও\nপরামর্শ কেন্দ্র', width: 8 }
+    ];
+
+    const defaultGroups = Array.from({ length: 12 }, (_, idx) => ({
+      label: `কৃষক গ্রুপ - ${['১','২','৩','৪','৫','৬','৭','৮','৯','১০','১১','১২'][idx]}`,
+      nameAddr: '',
+      mobile: '',
+      topic: defaultTopic
+    }));
+
+    let columnsData = JSON.parse(JSON.stringify(defaultColumns));
+    let groupsData = JSON.parse(JSON.stringify(defaultGroups));
+    let customEdits = {};
+    let cellMerges = {};
+    let activeCellInfo = null;
+    let isColSectionHidden = false;
+    let isGroupSectionHidden = false;
+    let currentZoom = 1;
+    let undoStack = [];
+    let redoStack = [];
+    let isRestoringHistory = false;
+
+
+
+    // customHolidays stores entries like { dateStr: "১৬/১২/২০২৬", label: "মহান বিজয় দিবস" }
+    let customHolidays = [];
+
+    function normalizeDateKey(str) {
+      let s = String(str || '').trim();
+      for (let i = 0; i < 10; i++) s = s.replaceAll(bnDigits[i], enDigits[i]);
+      // Normalize single-digit day/month if written like 6/12/2026
+      const parts = s.split(/[\/-]/).map(p => p.trim()).filter(Boolean);
+      if (parts.length === 3) {
+        const dd = parts[0].padStart(2, '0');
+        const mm = parts[1].padStart(2, '0');
+        const yy = parts[2];
+        return `${dd}/${mm}/${yy}`;
+      }
+      return s;
+    }
+
+    function getDefaultDateForFortnightIndex(idx) {
+      const allDates = generateDates();
+      if (!allDates || allDates.length === 0) return '০১/১২/২০২৬';
+      const safeIdx = Math.min(Math.max(0, idx), allDates.length - 1);
+      return allDates[safeIdx].dateStr;
+    }
+
+    function addHolidayEntry(presetDate, presetLabel) {
+      const defaultDt = presetDate || getDefaultDateForFortnightIndex(customHolidays.length);
+      customHolidays.push({
+        dateStr: defaultDt,
+        label: presetLabel || 'সরকারি ছুটি'
+      });
+      buildHolidaysManager();
+      saveAndRender();
+    }
+
+    function updateHolidayEntry(idx, key, val) {
+      if (!customHolidays[idx]) return;
+      customHolidays[idx][key] = val;
+      saveStateOnly();
+      renderPreview();
+      recordHistorySnapshot();
+    }
+
+    function removeHolidayEntry(idx) {
+      customHolidays.splice(idx, 1);
+      buildHolidaysManager();
+      saveAndRender();
+    }
+
+    function clearExtraHolidays() {
+      customHolidays = [];
+      buildHolidaysManager();
+      saveAndRender();
+    }
+
+    function buildHolidaysManager() {
+      const container = document.getElementById('holidaysListContainer');
+      if (!container) return;
+      if (!customHolidays.length) {
+        container.innerHTML = `<div style="font-size:0.8rem; color:#64748b; padding:4px 0;">শুক্র/শনিবার ছাড়া অতিরিক্ত কোনো ছুটি যোগ করা হয়নি। প্রয়োজনে নিচের বাটনে চাপুন।</div>`;
+        return;
+      }
+      container.innerHTML = customHolidays.map((h, idx) => `
+        <div class="holiday-item-row">
+          <input type="text" placeholder="তারিখ (যেমন: ১৬/১২/২০২৬)" value="${esc(h.dateStr).replace(/<br>/g, ' ')}" oninput="updateHolidayEntry(${idx}, 'dateStr', this.value)" />
+          <input type="text" placeholder="ছুটির নাম/বিবরণ" value="${esc(h.label).replace(/<br>/g, ' ')}" oninput="updateHolidayEntry(${idx}, 'label', this.value)" />
+          <button type="button" class="btn-del-holiday" onclick="removeHolidayEntry(${idx})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function findCustomHolidayForItem(item) {
+      const itemNorm = normalizeDateKey(item.dateStr);
+      for (let i = 0; i < customHolidays.length; i++) {
+        const h = customHolidays[i];
+        const hNorm = normalizeDateKey(h.dateStr);
+        if (hNorm && hNorm === itemNorm) {
+          return (h.label && h.label.trim()) ? h.label.trim() : 'সরকারি ছুটি';
+        }
+      }
+      return null;
+    }
+
+    let selectedRowId = null;
+    let cutRowPayload = null;
+    let isRowSelectMode = false;
+
+    function toggleRowSelectMode() {
+      isRowSelectMode = !isRowSelectMode;
+      const btn = document.getElementById('btnToggleRowSelectMode');
+      if (btn) {
+        btn.textContent = isRowSelectMode ? 'রো সিলেক্ট মোড: চালু' : 'রো সিলেক্ট মোড: বন্ধ';
+      }
+      updateRowCutPasteUI();
+    }
+
+    function clearRowSelectionAndClipboard() {
+      selectedRowId = null;
+      cutRowPayload = null;
+      updateRowCutPasteUI();
+      renderPreview();
+    }
+
+    function updateRowCutPasteUI() { return;
+      const statusEl = document.getElementById('rowCutPasteStatus');
+      const btnCut = document.getElementById('btnCutRow');
+      const btnPaste = document.getElementById('btnPasteRow');
+      if (!statusEl || !btnCut || !btnPaste) return;
+
+      btnCut.disabled = !selectedRowId;
+      btnPaste.disabled = !(cutRowPayload && selectedRowId);
+
+      const selLabel = selectedRowId ? getRowFriendlyLabel(selectedRowId) : 'কোনো রো সিলেক্ট করা হয়নি';
+      const clipLabel = cutRowPayload ? `কাট করা আছে: ${cutRowPayload.sourceLabel}` : 'ক্লিপবোর্ড খালি';
+      statusEl.textContent = `সিলেক্টেড: ${selLabel} • ${clipLabel}`;
+    }
+
+    function getRowFriendlyLabel(rowId) {
+      const parts = String(rowId || '').split(':');
+      if (parts.length < 2) return rowId;
+      const pLabel = parts[0] === 'p1' ? '১ম সপ্তাহ' : (parts[0] === 'p2' ? '২য় সপ্তাহ' : parts[0]);
+      const rPart = parts[1];
+      if (rPart.startsWith('row_')) {
+        const idx = parseInt(rPart.replace('row_', ''), 10);
+        if (!Number.isNaN(idx)) return `${pLabel} - রো ${toBn(idx + 1)}`;
+      }
+      return `${pLabel} - ${rPart}`;
+    }
+
+    function handleScheduleRowClick(event, rowId) { return;
+      if (!isRowSelectMode) return;
+      const clickedTd = event.target.closest('td');
+      if (!clickedTd) return;
+      // Do not trigger row selection when clicking on the date column
+      if (clickedTd.classList.contains('date-col-protected')) return;
+
+      if (selectedRowId === rowId) {
+        selectedRowId = null;
+      } else {
+        selectedRowId = rowId;
+      }
+      updateRowCutPasteUI();
+      renderPreview();
+    }
+
+    function captureRowDataExcludingDate(rowId) {
+      // Collect rendered cells in this row (excluding first date cell)
+      const tr = document.querySelector(`tr[data-schedule-row-id="${rowId}"]`);
+      const cellsSnapshot = [];
+      const rowEditKeys = Object.keys(customEdits).filter(k => k.startsWith(rowId + ':') && !k.endsWith(':d') && !k.endsWith(':d1') && !k.endsWith(':d2'));
+      const savedEditsMap = {};
+      rowEditKeys.forEach(k => {
+        const suffix = k.slice(rowId.length + 1);
+        savedEditsMap[suffix] = customEdits[k];
+      });
+
+      if (tr) {
+        const tds = Array.from(tr.querySelectorAll('td'));
+        tds.forEach((td, idx) => {
+          if (td.classList.contains('date-col-protected')) return;
+          const editKey = td.getAttribute('data-edit-key') || '';
+          const suffix = editKey.startsWith(rowId + ':') ? editKey.slice(rowId.length + 1) : `td_${idx}`;
+          const colspan = parseInt(td.getAttribute('colspan') || '1', 10) || 1;
+          const rowspan = parseInt(td.getAttribute('rowspan') || '1', 10) || 1;
+          const classList = Array.from(td.classList).filter(c => c !== 'active-merge-target');
+          const plainText = htmlToPlainText(td);
+          const innerHtml = td.innerHTML;
+          cellsSnapshot.push({
+            suffix,
+            colspan,
+            rowspan,
+            className: classList.join(' '),
+            plainText,
+            innerHtml
+          });
+        });
+      }
+
+      return {
+        sourceRowId: rowId,
+        sourceLabel: getRowFriendlyLabel(rowId),
+        cellsSnapshot,
+        savedEditsMap,
+        rowMerges: cellMerges[rowId] ? JSON.parse(JSON.stringify(cellMerges[rowId])) : null
+      };
+    }
+
+    function clearRowDataExcludingDate(rowId) {
+      // Remove customEdits for this row except date cells (:d, :d1, :d2)
+      Object.keys(customEdits).forEach(k => {
+        if (k.startsWith(rowId + ':')) {
+          const suffix = k.slice(rowId.length + 1);
+          if (suffix !== 'd' && suffix !== 'd1' && suffix !== 'd2') {
+            delete customEdits[k];
+          }
+        }
+      });
+
+      // Mark cleared suffix keys as empty string so default/generated content does not reappear
+      const tr = document.querySelector(`tr[data-schedule-row-id="${rowId}"]`);
+      if (tr) {
+        Array.from(tr.querySelectorAll('td')).forEach(td => {
+          if (td.classList.contains('date-col-protected')) return;
+          const editKey = td.getAttribute('data-edit-key');
+          if (editKey) {
+            customEdits[editKey] = '';
+          }
+        });
+      }
+
+      if (cellMerges[rowId]) {
+        delete cellMerges[rowId];
+      }
+    }
+
+    function cutSelectedRow() {
+      if (!selectedRowId) return;
+      syncAllActivePreviewEdits();
+      cutRowPayload = captureRowDataExcludingDate(selectedRowId);
+      clearRowDataExcludingDate(selectedRowId);
+      saveStateOnly();
+      renderPreview();
+      recordHistorySnapshot();
+      updateRowCutPasteUI();
+    }
+
+    function pasteCutRow() {
+      if (!selectedRowId || !cutRowPayload) return;
+      syncAllActivePreviewEdits();
+      const targetRowId = selectedRowId;
+
+      // Clear existing non-date edits on target row first
+      Object.keys(customEdits).forEach(k => {
+        if (k.startsWith(targetRowId + ':')) {
+          const suffix = k.slice(targetRowId.length + 1);
+          if (suffix !== 'd' && suffix !== 'd1' && suffix !== 'd2') {
+            delete customEdits[k];
+          }
+        }
+      });
+
+      // Copy merges if source had any
+      if (cutRowPayload.rowMerges) {
+        cellMerges[targetRowId] = JSON.parse(JSON.stringify(cutRowPayload.rowMerges));
+      } else {
+        delete cellMerges[targetRowId];
+      }
+
+      // Map pasted values onto target row cells (preserving date column)
+      const targetTr = document.querySelector(`tr[data-schedule-row-id="${targetRowId}"]`);
+      const targetNonDateTds = targetTr
+        ? Array.from(targetTr.querySelectorAll('td')).filter(td => !td.classList.contains('date-col-protected'))
+        : [];
+
+      if (targetNonDateTds.length > 0 && cutRowPayload.cellsSnapshot.length > 0) {
+        targetNonDateTds.forEach((td, idx) => {
+          const editKey = td.getAttribute('data-edit-key');
+          const srcCell = cutRowPayload.cellsSnapshot[idx] || cutRowPayload.cellsSnapshot[cutRowPayload.cellsSnapshot.length - 1];
+          if (editKey && srcCell) {
+            customEdits[editKey] = srcCell.plainText;
+          }
+        });
+      } else {
+        Object.keys(cutRowPayload.savedEditsMap || {}).forEach(suffix => {
+          customEdits[`${targetRowId}:${suffix}`] = cutRowPayload.savedEditsMap[suffix];
+        });
+      }
+
+      // Store exact cell snapshot override for targetRowId so layout/text/spans match verbatim
+      if (!customEdits['__row_exact_paste__']) {
+        customEdits['__row_exact_paste__'] = {};
+      }
+      if (typeof customEdits['__row_exact_paste__'] === 'string') {
+        try {
+          customEdits['__row_exact_paste__'] = JSON.parse(customEdits['__row_exact_paste__']);
+        } catch (e) {
+          customEdits['__row_exact_paste__'] = {};
+        }
+      }
+      customEdits['__row_exact_paste__'][targetRowId] = JSON.parse(JSON.stringify(cutRowPayload.cellsSnapshot));
+
+      saveStateOnly();
+      renderPreview();
+      recordHistorySnapshot();
+      updateRowCutPasteUI();
+    }
+
+    function renderExactPastedRowIfAny(rowId, dateTdHtml) {
+      const exactMap = customEdits['__row_exact_paste__'];
+      if (!exactMap || typeof exactMap !== 'object' || !exactMap[rowId]) return null;
+      const snapList = exactMap[rowId];
+      if (!Array.isArray(snapList) || snapList.length === 0) return null;
+
+      const selectedCls = selectedRowId === rowId ? ' class="selected-schedule-row"' : '';
+      const tdsHtml = snapList.map((cell, idx) => {
+        const key = `${rowId}:${cell.suffix || ('paste_' + idx)}`;
+        const colspanAttr = cell.colspan > 1 ? ` colspan="${cell.colspan}"` : '';
+        const rowspanAttr = cell.rowspan > 1 ? ` rowspan="${cell.rowspan}"` : '';
+        const clsAttr = cell.className ? ` class="${cell.className}"` : '';
+        const val = Object.prototype.hasOwnProperty.call(customEdits, key) ? customEdits[key] : cell.plainText;
+        return `<td${colspanAttr}${rowspanAttr}${clsAttr} contenteditable="true" data-edit-key="${key}" onblur="handleDirectEditBlur(this)">${esc(val)}</td>`;
+      }).join('');
+
+      return `<tr data-schedule-row-id="${rowId}"${selectedCls}>${dateTdHtml}${tdsHtml}</tr>`;
+    }
+
+    function getCurrentSnapshot() {
+      return JSON.stringify({
+        saoName: document.getElementById('saoName')?.value || '',
+        mobileNo: document.getElementById('mobileNo')?.value || '',
+        unionName: document.getElementById('unionName')?.value || '',
+        blockName: document.getElementById('blockName')?.value || '',
+        monthName: document.getElementById('monthName')?.value || '',
+        fortnight: document.getElementById('fortnight')?.value || '',
+        yearText: document.getElementById('yearText')?.value || '',
+        dateRange: document.getElementById('dateRange')?.value || '',
+        masterTopic: document.getElementById('masterTopic')?.value || '',
+        slot3Text: document.getElementById('slot3Text')?.value || '',
+        tueActivity: document.getElementById('tueActivity')?.value || '',
+        wedActivity: document.getElementById('wedActivity')?.value || '',
+        leftSig: document.getElementById('leftSig')?.value || '',
+        rightSig: document.getElementById('rightSig')?.value || '',
+        columnsData: JSON.parse(JSON.stringify(columnsData)),
+        groupsData: JSON.parse(JSON.stringify(groupsData)),
+        customEdits: JSON.parse(JSON.stringify(customEdits)),
+        cellMerges: JSON.parse(JSON.stringify(cellMerges)),
+        customHolidays: JSON.parse(JSON.stringify(customHolidays)),
+        selectedRowId,
+        cutRowPayload: cutRowPayload ? JSON.parse(JSON.stringify(cutRowPayload)) : null
+      });
+    }
+
+    function updateUndoRedoButtons() {
+      const btnUndo = document.getElementById('btnUndo');
+      const btnRedo = document.getElementById('btnRedo');
+      if (btnUndo) btnUndo.disabled = undoStack.length <= 1;
+      if (btnRedo) btnRedo.disabled = redoStack.length === 0;
+    }
+
+    function recordHistorySnapshot() {
+      if (isRestoringHistory) return;
+      const snap = getCurrentSnapshot();
+      if (undoStack.length === 0 || undoStack[undoStack.length - 1] !== snap) {
+        undoStack.push(snap);
+        if (undoStack.length > 60) undoStack.shift();
+        redoStack = [];
+        updateUndoRedoButtons();
+      }
+    }
+
+    function applySnapshot(snapStr) {
+      isRestoringHistory = true;
+      try {
+        const s = JSON.parse(snapStr);
+        document.getElementById('saoName').value = s.saoName;
+        document.getElementById('mobileNo').value = s.mobileNo;
+        document.getElementById('unionName').value = s.unionName;
+        document.getElementById('blockName').value = s.blockName;
+        document.getElementById('monthName').value = s.monthName;
+        document.getElementById('fortnight').value = s.fortnight;
+        document.getElementById('yearText').value = s.yearText;
+        document.getElementById('dateRange').value = s.dateRange;
+        document.getElementById('masterTopic').value = s.masterTopic;
+        document.getElementById('slot3Text').value = s.slot3Text;
+        document.getElementById('tueActivity').value = s.tueActivity;
+        document.getElementById('wedActivity').value = s.wedActivity;
+        document.getElementById('leftSig').value = s.leftSig;
+        document.getElementById('rightSig').value = s.rightSig;
+        columnsData = s.columnsData;
+        groupsData = s.groupsData;
+        customHolidays = Array.isArray(s.customHolidays) ? s.customHolidays : [];
+        customEdits = s.customEdits;
+        cellMerges = s.cellMerges;
+        customHolidays = Array.isArray(s.customHolidays) ? s.customHolidays : [];
+        selectedRowId = s.selectedRowId || null;
+        cutRowPayload = s.cutRowPayload || null;
+        activeCellInfo = null;
+        buildColumnsManager();
+        buildHolidaysManager();
+        buildGroupInputs();
+        saveStateOnly();
+        renderPreview();
+      } finally {
+        isRestoringHistory = false;
+        updateUndoRedoButtons();
+      }
+    }
+
+    function undoAction() {
+      if (undoStack.length <= 1) return;
+      const current = undoStack.pop();
+      redoStack.push(current);
+      const prev = undoStack[undoStack.length - 1];
+      applySnapshot(prev);
+    }
+
+    function redoAction() {
+      if (redoStack.length === 0) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      applySnapshot(next);
+    }
+
+    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const enDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    const bnDays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+    const monthIndexMap = {
+      'জানুয়ারি': 0, 'ফেব্রুয়ারি': 1, 'মার্চ': 2, 'এপ্রিল': 3,
+      'মে': 4, 'জুন': 5, 'জুলাই': 6, 'আগস্ট': 7,
+      'সেপ্টেম্বর': 8, 'অক্টোবর': 9, 'নভেম্বর': 10, 'ডিসেম্বর': 11
+    };
+
+    function toBn(val) {
+      return String(val).replace(/[0-9]/g, d => bnDigits[Number(d)]);
+    }
+
+    function toEnNum(str) {
+      let s = String(str || '');
+      for (let i = 0; i < 10; i++) s = s.replaceAll(bnDigits[i], enDigits[i]);
+      return parseInt(s, 10);
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll('\n', '<br>');
+    }
+
+    function formatGroupTextHtml(rawText) {
+      const lines = String(rawText || '').split('\n');
+      return lines.map((line, idx) => {
+        if (idx === 0) {
+          return `<strong class="group-title-14">${esc(line)}</strong>`;
+        }
+        return esc(line);
+      }).join('<br>');
+    }
+
+    function htmlToPlainText(el) {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+      clone.querySelectorAll('div, p, tr').forEach(block => {
+        if (block.previousSibling) block.prepend('\n');
+      });
+      return clone.textContent.replace(/\u00A0/g, ' ').trim();
+    }
+
+    function setZoom(z) {
+      currentZoom = Math.min(1.5, Math.max(0.25, Math.round(z * 100) / 100));
+      applyZoom();
+    }
+
+    function changeZoom(delta) {
+      setZoom(currentZoom + delta);
+    }
+
+    function fitPreviewToScreen() {
+      const scrollBox = document.getElementById('previewContainer');
+      const firstPage = document.querySelector('.a4-landscape');
+      if (!scrollBox || !firstPage) return;
+      const availableWidth = scrollBox.clientWidth - 24;
+      const pageWidth = firstPage.offsetWidth || 1122;
+      if (availableWidth > 0 && pageWidth > 0) {
+        const ratio = Math.min(1, availableWidth / pageWidth);
+        setZoom(ratio);
+      }
+    }
+
+    function applyZoom() {
+      const wrapper = document.getElementById('previewZoomWrapper');
+      const label = document.getElementById('zoomPercentText');
+      if (label) label.textContent = toBn(Math.round(currentZoom * 100)) + '%';
+      if (!wrapper) return;
+
+      wrapper.style.transform = `scale(${currentZoom})`;
+      if (currentZoom < 1) {
+        const naturalW = 1123;
+        const naturalH = wrapper.scrollHeight || 1600;
+        wrapper.style.width = (naturalW * currentZoom) + 'px';
+        wrapper.style.marginBottom = '-' + Math.round(naturalH * (1 - currentZoom)) + 'px';
+      } else {
+        wrapper.style.width = 'auto';
+        wrapper.style.marginBottom = '0px';
+      }
+    }
+
+    function getNormalizedWidths() {
+      const total = columnsData.reduce((sum, c) => sum + (parseFloat(c.width) || 0), 0);
+      if (!total || total <= 0) {
+        return columnsData.map(() => 100 / columnsData.length);
+      }
+      return columnsData.map(c => ((parseFloat(c.width) || 0) / total) * 100);
+    }
+
+    function applyColumnSectionVisibility() {
+      const bodyEl = document.getElementById('columnsSectionBody');
+      const btnEl = document.getElementById('toggleColSectionBtn');
+      if (!bodyEl || !btnEl) return;
+      if (isColSectionHidden) {
+        bodyEl.classList.add('hidden-section');
+        btnEl.textContent = 'ওপেন করুন';
+      } else {
+        bodyEl.classList.remove('hidden-section');
+        btnEl.textContent = 'হাইড করুন';
+      }
+    }
+
+    function toggleColumnSection() {
+      isColSectionHidden = !isColSectionHidden;
+      applyColumnSectionVisibility();
+      saveStateOnly();
+    }
+
+    function applyGroupSectionVisibility() {
+      const bodyEl = document.getElementById('groupsSectionBody');
+      const btnEl = document.getElementById('toggleGroupSectionBtn');
+      if (!bodyEl || !btnEl) return;
+      if (isGroupSectionHidden) {
+        bodyEl.classList.add('hidden-section');
+        btnEl.textContent = 'ওপেন করুন';
+      } else {
+        bodyEl.classList.remove('hidden-section');
+        btnEl.textContent = 'হাইড করুন';
+      }
+    }
+
+    function toggleGroupSection() {
+      isGroupSectionHidden = !isGroupSectionHidden;
+      applyGroupSectionVisibility();
+      saveStateOnly();
+    }
+
+    function toggleEditHints() {
+      document.body.classList.toggle('show-edit-hints');
+    }
+
+    function resetCustomCells() {
+      customEdits = {};
+      customHolidays = [];
+      selectedRowId = null;
+      cutRowPayload = null;
+      cellMerges = {};
+      activeCellInfo = null;
+      updateMergeToolbarUI();
+      saveAndRender();
+    }
+
+    function autoUpdateDateRange() {
+      const monthName = document.getElementById('monthName').value;
+      const fortnight = document.getElementById('fortnight').value;
+      const yearEn = toEnNum(document.getElementById('yearText').value) || 2026;
+      const mIdx = monthIndexMap[monthName] ?? 11;
+      const startDay = fortnight === '১ম' ? 1 : 16;
+      const endDay = fortnight === '১ম' ? 15 : new Date(yearEn, mIdx + 1, 0).getDate();
+      const mm = String(mIdx + 1).padStart(2, '0');
+      const ddStart = String(startDay).padStart(2, '0');
+      const ddEnd = String(endDay).padStart(2, '0');
+      document.getElementById('dateRange').value = `${toBn(ddStart)}/${toBn(mm)}/${toBn(yearEn)} - ${toBn(ddEnd)}/${toBn(mm)}/${toBn(yearEn)}`;
+    }
+
+    function onDateConfigChange() {
+      autoUpdateDateRange();
+      customEdits = {};
+      cellMerges = {};
+      activeCellInfo = null;
+      updateMergeToolbarUI();
+      saveAndRender();
+    }
+
+    function addColumn() {
+      isColSectionHidden = false;
+      applyColumnSectionVisibility();
+      const idx = columnsData.length + 1;
+      columnsData.push({
+        id: 'col_' + Date.now(),
+        type: 'custom',
+        topHeader: 'নতুন কলাম ' + toBn(idx),
+        subHeader: '',
+        width: 10,
+        customText: ''
+      });
+      cellMerges = {};
+      activeCellInfo = null;
+      updateMergeToolbarUI();
+      buildColumnsManager();
+      saveAndRender();
+    }
+
+    function removeColumn(index) {
+      if (columnsData.length <= 2) return;
+      columnsData.splice(index, 1);
+      cellMerges = {};
+      activeCellInfo = null;
+      updateMergeToolbarUI();
+      buildColumnsManager();
+      saveAndRender();
+    }
+
+    function resetColumns() {
+      columnsData = JSON.parse(JSON.stringify(defaultColumns));
+      cellMerges = {};
+      activeCellInfo = null;
+      updateMergeToolbarUI();
+      buildColumnsManager();
+      saveAndRender();
+    }
+
+    function updateColumn(index, key, val) {
+      if (key === 'width') {
+        columnsData[index][key] = Math.max(2, parseFloat(val) || 2);
+      } else {
+        columnsData[index][key] = val;
+      }
+      saveAndRender();
+    }
+
+    function buildColumnsManager() {
+      document.getElementById('colCountBn').textContent = toBn(columnsData.length);
+      const container = document.getElementById('columnsManagerList');
+      container.innerHTML = columnsData.map((col, idx) => `
+        <div class="col-card">
+          <div class="col-card-head">
+            <span>কলাম ${toBn(idx + 1)}</span>
+            ${columnsData.length > 2
+              ? `<button type="button" class="btn-del-col" onclick="removeColumn(${idx})">× বাদ দিন</button>`
+              : ''}
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>শিরোনাম</label>
+              <input type="text" value="${esc(col.topHeader).replace(/<br>/g, ' ')}" oninput="updateColumn(${idx}, 'topHeader', this.value)" />
+            </div>
+            <div class="field">
+              <label>প্রস্থ (%)</label>
+              <input type="number" min="2" max="80" step="0.5" value="${col.width}" oninput="updateColumn(${idx}, 'width', this.value)" />
+            </div>
+            <div class="field">
+              <label>উপ-শিরোনাম (ঐচ্ছিক)</label>
+              <input type="text" value="${esc(col.subHeader).replace(/<br>/g, ' ')}" oninput="updateColumn(${idx}, 'subHeader', this.value)" />
+            </div>
+            <div class="field">
+              <label>কলামের ধরন</label>
+              <select onchange="updateColumn(${idx}, 'type', this.value)">
+                <option value="date" ${col.type === 'date' ? 'selected' : ''}>বার ও তারিখ</option>
+                <option value="group_morning" ${col.type === 'group_morning' ? 'selected' : ''}>গ্রুপ (সকাল)</option>
+                <option value="topic_morning" ${col.type === 'topic_morning' ? 'selected' : ''}>আলোচ্য বিষয় (সকাল)</option>
+                <option value="group_noon" ${col.type === 'group_noon' ? 'selected' : ''}>গ্রুপ (দুপুর)</option>
+                <option value="topic_noon" ${col.type === 'topic_noon' ? 'selected' : ''}>আলোচ্য বিষয় (দুপুর)</option>
+                <option value="office" ${col.type === 'office' ? 'selected' : ''}>অফিস / অবস্থান</option>
+                <option value="custom" ${col.type === 'custom' ? 'selected' : ''}>সাধারণ টেক্সট</option>
+              </select>
+            </div>
+            ${col.type === 'custom' ? `
+              <div class="field full">
+                <label>কলামের নির্ধারিত লেখা</label>
+                <input type="text" value="${esc(col.customText || '').replace(/<br>/g, ' ')}" oninput="updateColumn(${idx}, 'customText', this.value)" />
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildGroupInputs() {
+      const container = document.getElementById('groupsInputList');
+      container.innerHTML = groupsData.map((g, idx) => `
+        <div class="group-card">
+          <div class="group-card-head">
+            <span>গ্রুপ ${toBn(idx + 1)} (${idx % 2 === 0 ? 'সকাল ৯:০০-১২:০০' : 'দুপুর ১২:০০-৩:০০'})</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>গ্রুপ নম্বর</label>
+              <input type="text" value="${esc(g.label).replace(/<br>/g, ' ')}" oninput="updateGroup(${idx}, 'label', this.value)" />
+            </div>
+            <div class="field">
+              <label>মোবাইল নম্বর</label>
+              <input type="tel" value="${esc(g.mobile)}" oninput="updateGroup(${idx}, 'mobile', this.value)" />
+            </div>
+            <div class="field full">
+              <label>ঠিকানা ও দলের নাম</label>
+              <input type="text" value="${esc(g.nameAddr).replace(/<br>/g, ' ')}" oninput="updateGroup(${idx}, 'nameAddr', this.value)" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateGroup(idx, key, val) {
+      groupsData[idx][key] = val;
+      saveAndRender();
+    }
+
+    function onMondayActivityInput() {
+      Object.keys(customEdits).forEach(k => {
+        if (k.endsWith(':mon') || k.endsWith(':extra_mon')) {
+          delete customEdits[k];
+        }
+      });
+      saveAndRender();
+    }
+
+    function onTuesdayActivityInput() {
+      Object.keys(customEdits).forEach(k => {
+        if (k.endsWith(':tue') || k.endsWith(':wed')) {
+          delete customEdits[k];
+        }
+      });
+      saveAndRender();
+    }
+
+    function onMasterTopicInput() {
+      const el = document.getElementById('masterTopic');
+      const topic = el ? el.value : '';
+      groupsData.forEach(g => { g.topic = topic; });
+      const topicColIds = columnsData
+        .filter(c => c.type === 'topic_morning' || c.type === 'topic_noon')
+        .map(c => c.id || c.type);
+      Object.keys(customEdits).forEach(k => {
+        if (
+          topicColIds.some(cid => k.endsWith(':' + cid)) ||
+          k.includes(':topic_morning') ||
+          k.includes(':topic_noon')
+        ) {
+          delete customEdits[k];
+        }
+      });
+      saveAndRender();
+    }
+
+    function generateDates() {
+      const monthName = document.getElementById('monthName').value;
+      const fortnight = document.getElementById('fortnight').value;
+      const yearEn = toEnNum(document.getElementById('yearText').value) || 2026;
+      const mIdx = monthIndexMap[monthName] ?? 11;
+
+      const startDay = fortnight === '১ম' ? 1 : 16;
+      const endDay = fortnight === '১ম' ? 15 : new Date(yearEn, mIdx + 1, 0).getDate();
+
+      const dates = [];
+      for (let d = startDay; d <= endDay; d++) {
+        const dt = new Date(yearEn, mIdx, d);
+        const dayName = bnDays[dt.getDay()];
+        const dd = String(d).padStart(2, '0');
+        const mm = String(mIdx + 1).padStart(2, '0');
+        dates.push({
+          dayName,
+          dateStr: `${toBn(dd)}/${toBn(mm)}/${toBn(yearEn)}`,
+          dayOfWeek: dt.getDay()
+        });
+      }
+      return dates;
+    }
+
+    function editableAttr(key, mergeMeta) {
+      let extra = '';
+      if (mergeMeta) {
+        const isActive = activeCellInfo && activeCellInfo.rowId === mergeMeta.rowId && activeCellInfo.colIdx === mergeMeta.colIdx;
+        extra = ` data-row-id="${mergeMeta.rowId}" data-col-idx="${mergeMeta.colIdx}" data-span="${mergeMeta.span}"` +
+                (isActive ? ' class="active-merge-target"' : '');
+      }
+      return `contenteditable="true" data-edit-key="${key}" onblur="handleDirectEditBlur(this)"${extra}`;
+    }
+
+    function editableAttrWithClass(key, baseClass, mergeMeta) {
+      let extra = '';
+      let cls = baseClass;
+      if (mergeMeta) {
+        const isActive = activeCellInfo && activeCellInfo.rowId === mergeMeta.rowId && activeCellInfo.colIdx === mergeMeta.colIdx;
+        if (isActive) cls += ' active-merge-target';
+        extra = ` data-row-id="${mergeMeta.rowId}" data-col-idx="${mergeMeta.colIdx}" data-span="${mergeMeta.span}"`;
+      }
+      return `class="${cls}" contenteditable="true" data-edit-key="${key}" onblur="handleDirectEditBlur(this)"${extra}`;
+    }
+
+    function getEditedOrDefault(key, defaultHtml, isGroupCell) {
+      if (Object.prototype.hasOwnProperty.call(customEdits, key)) {
+        return isGroupCell ? formatGroupTextHtml(customEdits[key]) : esc(customEdits[key]);
+      }
+      return defaultHtml;
+    }
+
+    function handleDirectEditBlur(el) {
+      const key = el.getAttribute('data-edit-key');
+      if (!key) return;
+      customEdits[key] = htmlToPlainText(el);
+      saveStateOnly();
+      recordHistorySnapshot();
+    }
+
+    function syncAllActivePreviewEdits() {
+      document.querySelectorAll('#previewContainer [contenteditable="true"]').forEach(el => {
+        const key = el.getAttribute('data-edit-key');
+        if (key) {
+          customEdits[key] = htmlToPlainText(el);
+        }
+      });
+    }
+
+    function selectTableCell(el) { return;
+      const rowId = el.getAttribute('data-row-id');
+      const colIdx = parseInt(el.getAttribute('data-col-idx'), 10);
+      const span = parseInt(el.getAttribute('data-span'), 10) || 1;
+      if (!rowId || Number.isNaN(colIdx)) return;
+
+      activeCellInfo = { rowId, colIdx, span };
+      document.querySelectorAll('.active-merge-target').forEach(node => node.classList.remove('active-merge-target'));
+      el.classList.add('active-merge-target');
+      updateMergeToolbarUI();
+    }
+
+    function getRowMergeMap(rowId) {
+      if (!cellMerges[rowId]) cellMerges[rowId] = {};
+      return cellMerges[rowId];
+    }
+
+    function findStartColOfCell(rowId, targetColIdx) {
+      const rowMap = getRowMergeMap(rowId);
+      let c = 0;
+      while (c < columnsData.length) {
+        const span = rowMap[c] || 1;
+        if (targetColIdx >= c && targetColIdx < c + span) return c;
+        c += span;
+      }
+      return targetColIdx;
+    }
+
+    function updateMergeToolbarUI() { return;
+      const statusEl = document.getElementById('mergeStatusText');
+      const btnRight = document.getElementById('btnMergeRight');
+      const btnLeft = document.getElementById('btnMergeLeft');
+      const btnUnmerge = document.getElementById('btnUnmerge');
+
+      if (!activeCellInfo) {
+        statusEl.textContent = 'টেবিলের যেকোনো ঘরে ট্যাপ/ক্লিক করুন, তারপর ডানের বা বামের কলামের সাথে মার্জ করুন';
+        btnRight.disabled = true;
+        btnLeft.disabled = true;
+        btnUnmerge.disabled = true;
+        return;
+      }
+
+      const { colIdx, span } = activeCellInfo;
+      const totalCols = columnsData.length;
+      const canMergeRight = (colIdx + span) < totalCols;
+      const canMergeLeft = colIdx > 0;
+      const canUnmerge = span > 1;
+
+      statusEl.textContent = `নির্বাচিত ঘর: কলাম ${toBn(colIdx + 1)}` +
+        (span > 1 ? ` (মার্জ করা: ${toBn(span)} কলাম)` : '');
+
+      btnRight.disabled = !canMergeRight;
+      btnLeft.disabled = !canMergeLeft;
+      btnUnmerge.disabled = !canUnmerge;
+    }
+
+    function mergeActiveCellRight() {
+      if (!activeCellInfo) return;
+      syncAllActivePreviewEdits();
+      const { rowId, colIdx } = activeCellInfo;
+      const rowMap = getRowMergeMap(rowId);
+      const curSpan = rowMap[colIdx] || 1;
+      const nextCol = colIdx + curSpan;
+      if (nextCol >= columnsData.length) return;
+
+      const nextSpan = rowMap[nextCol] || 1;
+      const curEl = document.querySelector(`[data-row-id="${rowId}"][data-col-idx="${colIdx}"]`);
+      const nextEl = document.querySelector(`[data-row-id="${rowId}"][data-col-idx="${nextCol}"]`);
+
+      const curText = curEl ? htmlToPlainText(curEl) : '';
+      const nextText = nextEl ? htmlToPlainText(nextEl) : '';
+      const curKey = curEl ? curEl.getAttribute('data-edit-key') : null;
+      const nextKey = nextEl ? nextEl.getAttribute('data-edit-key') : null;
+
+      if (curKey) {
+        customEdits[curKey] = [curText, nextText].filter(Boolean).join(' / ');
+      }
+      if (nextKey) {
+        delete customEdits[nextKey];
+      }
+
+      delete rowMap[nextCol];
+      rowMap[colIdx] = curSpan + nextSpan;
+      activeCellInfo = { rowId, colIdx, span: rowMap[colIdx] };
+      saveAndRender();
+    }
+
+    function mergeActiveCellLeft() {
+      if (!activeCellInfo) return;
+      syncAllActivePreviewEdits();
+      const { rowId, colIdx } = activeCellInfo;
+      if (colIdx <= 0) return;
+
+      const leftStartCol = findStartColOfCell(rowId, colIdx - 1);
+      const rowMap = getRowMergeMap(rowId);
+      const leftSpan = rowMap[leftStartCol] || 1;
+      const curSpan = rowMap[colIdx] || 1;
+
+      const leftEl = document.querySelector(`[data-row-id="${rowId}"][data-col-idx="${leftStartCol}"]`);
+      const curEl = document.querySelector(`[data-row-id="${rowId}"][data-col-idx="${colIdx}"]`);
+
+      const leftText = leftEl ? htmlToPlainText(leftEl) : '';
+      const curText = curEl ? htmlToPlainText(curEl) : '';
+      const leftKey = leftEl ? leftEl.getAttribute('data-edit-key') : null;
+      const curKey = curEl ? curEl.getAttribute('data-edit-key') : null;
+
+      if (leftKey) {
+        customEdits[leftKey] = [leftText, curText].filter(Boolean).join(' / ');
+      }
+      if (curKey) {
+        delete customEdits[curKey];
+      }
+
+      delete rowMap[colIdx];
+      rowMap[leftStartCol] = leftSpan + curSpan;
+      activeCellInfo = { rowId, colIdx: leftStartCol, span: rowMap[leftStartCol] };
+      saveAndRender();
+    }
+
+    function unmergeActiveCell() {
+      if (!activeCellInfo) return;
+      syncAllActivePreviewEdits();
+      const { rowId, colIdx } = activeCellInfo;
+      const rowMap = getRowMergeMap(rowId);
+      const curSpan = rowMap[colIdx] || 1;
+      if (curSpan <= 1) return;
+
+      delete rowMap[colIdx];
+      activeCellInfo = { rowId, colIdx, span: 1 };
+      saveAndRender();
+    }
+
+    function buildTableHeaderHtml(widths, pagePrefix, weekTitle) {
+      const hasSubRow = columnsData.some(c => (c.subHeader || '').trim() !== '');
+      const colgroupHtml = `<colgroup>${widths.map(w => `<col style="width:${w.toFixed(2)}%">`).join('')}</colgroup>`;
+      const thRowKey = `${pagePrefix}:th1`;
+      const th1Merges = cellMerges[thRowKey] || {};
+
+      if (!hasSubRow) {
+        const ths = [];
+        let cIdx = 0;
+        while (cIdx < columnsData.length) {
+          const span = Math.min(th1Merges[cIdx] || 1, columnsData.length - cIdx);
+          const c = columnsData[cIdx];
+          const k = `${pagePrefix}:th_top:${c.id || cIdx}`;
+          const colspanAttr = span > 1 ? ` colspan="${span}"` : '';
+          const meta = { rowId: thRowKey, colIdx: cIdx, span };
+          ths.push(`<th${colspanAttr} ${editableAttrWithClass(k, 'th-slot', meta)}>${getEditedOrDefault(k, esc(c.topHeader), false)}</th>`);
+          cIdx += span;
+        }
+          const weekKey = `${pagePrefix}:weekTitle`;
+        const weekRow = `<tr><th colspan="${columnsData.length}" ${editableAttrWithClass(weekKey, 'week-heading-cell', null)}>${getEditedOrDefault(weekKey, esc(weekTitle), false)}</th></tr>`;
+        return `${colgroupHtml}<thead>${weekRow}<tr>${ths.join('')}</tr></thead>`;
+      }
+
+      const row1Cells = [];
+      let cIdx = 0;
+      while (cIdx < columnsData.length) {
+        const span = Math.min(th1Merges[cIdx] || 1, columnsData.length - cIdx);
+        const c = columnsData[cIdx];
+        const hasSub = (c.subHeader || '').trim() !== '';
+        const k = `${pagePrefix}:th_top:${c.id || cIdx}`;
+        const colspanAttr = span > 1 ? ` colspan="${span}"` : '';
+        const meta = { rowId: thRowKey, colIdx: cIdx, span };
+
+        if (hasSub || span > 1) {
+          row1Cells.push(`<th${colspanAttr} ${editableAttrWithClass(k, 'th-slot', meta)}>${getEditedOrDefault(k, esc(c.topHeader), false)}</th>`);
+        } else {
+          row1Cells.push(`<th rowspan="2" ${editableAttrWithClass(k, 'th-sub', meta)}>${getEditedOrDefault(k, esc(c.topHeader), false)}</th>`);
+        }
+        cIdx += span;
+      }
+
+      const row2 = columnsData
+        .map((c, cIdx) => ({ c, cIdx }))
+        .filter(({ c, cIdx }) => (c.subHeader || '').trim() !== '' && !(th1Merges[cIdx] > 1))
+        .map(({ c, cIdx }) => {
+          const k = `${pagePrefix}:th_sub:${c.id || cIdx}`;
+          return `<th ${editableAttrWithClass(k, 'th-sub', null)}>${getEditedOrDefault(k, esc(c.subHeader), false)}</th>`;
+        })
+        .join('');
+
+      const weekKey = `${pagePrefix}:weekTitle`;
+      const weekRow = `<tr><th colspan="${columnsData.length}" ${editableAttrWithClass(weekKey, 'week-heading-cell', null)}>${getEditedOrDefault(weekKey, esc(weekTitle), false)}</th></tr>`;
+      return `${colgroupHtml}<thead>${weekRow}<tr>${row1Cells.join('')}</tr><tr>${row2}</tr></thead>`;
+    }
+
+    function renderCellByType(col, item, gMorning, gNoon, slot3Text, rowKey, colIdx, span) {
+      const key = `${rowKey}:${col.id || col.type}`;
+      const colspanAttr = span > 1 ? ` colspan="${span}"` : '';
+      const meta = { rowId: rowKey, colIdx, span };
+
+      const mergedCls = span > 1 ? ' merged-row-14' : '';
+      switch (col.type) {
+        case 'date': {
+          const defHtml = `<strong>${esc(item.dayName)}</strong><br>${esc(item.dateStr)}`;
+          return `<td${colspanAttr} ${editableAttrWithClass(key, 'narrow-cell' + mergedCls, meta)}>${getEditedOrDefault(key, defHtml, false)}</td>`;
+        }
+        case 'group_morning': {
+          const defHtml = `<strong class="group-title-14">${esc(gMorning.label)}</strong><br>${esc(gMorning.nameAddr)}<br>${esc(gMorning.mobile)}`;
+          return `<td${colspanAttr} ${editableAttrWithClass(key, 'group-cell' + mergedCls, meta)}>${getEditedOrDefault(key, defHtml, true)}</td>`;
+        }
+        case 'topic_morning': {
+          const liveTopic = document.getElementById('masterTopic') ? document.getElementById('masterTopic').value : gMorning.topic;
+          return `<td${colspanAttr} ${editableAttrWithClass(key, 'topic-cell' + mergedCls, meta)}>${getEditedOrDefault(key, esc(liveTopic), false)}</td>`;
+        }
+        case 'group_noon': {
+          const defHtml = `<strong class="group-title-14">${esc(gNoon.label)}</strong><br>${esc(gNoon.nameAddr)}<br>${esc(gNoon.mobile)}`;
+          return `<td${colspanAttr} ${editableAttrWithClass(key, 'group-cell' + mergedCls, meta)}>${getEditedOrDefault(key, defHtml, true)}</td>`;
+        }
+        case 'topic_noon': {
+          const liveTopic = document.getElementById('masterTopic') ? document.getElementById('masterTopic').value : gNoon.topic;
+          return `<td${colspanAttr} ${editableAttrWithClass(key, 'topic-cell' + mergedCls, meta)}>${getEditedOrDefault(key, esc(liveTopic), false)}</td>`;
+        }
+        case 'office': {
+          return `<td${colspanAttr} ${editableAttrWithClass(key, 'narrow-cell' + mergedCls, meta)}>${getEditedOrDefault(key, esc(slot3Text), false)}</td>`;
+        }
+        default: {
+          return `<td${colspanAttr} ${editableAttrWithClass(key, 'narrow-cell' + mergedCls, meta)}>${getEditedOrDefault(key, esc(col.customText || ''), false)}</td>`;
+        }
+      }
+    }
+
+    function buildWeekSheet(weekTitle, daysList, startGroupIdx, showFooter, pagePrefix) {
+      const saoName = document.getElementById('saoName').value;
+      const mobileNo = document.getElementById('mobileNo').value;
+      const unionName = document.getElementById('unionName').value;
+      const blockName = document.getElementById('blockName').value;
+      const monthName = document.getElementById('monthName').value;
+      const fortnight = document.getElementById('fortnight').value;
+      const dateRange = document.getElementById('dateRange').value;
+      const slot3Text = document.getElementById('slot3Text').value;
+      const tueActivity = document.getElementById('tueActivity').value;
+      const wedActivity = document.getElementById('wedActivity').value;
+      const leftSig = document.getElementById('leftSig').value;
+      const rightSig = document.getElementById('rightSig').value;
+
+      const widths = getNormalizedWidths();
+      const totalCols = Math.max(1, columnsData.length);
+      const mergeSpan = Math.max(1, totalCols - 1);
+
+      let gPtr = startGroupIdx;
+      let rowsHtml = '';
+
+      for (let i = 0; i < daysList.length; i++) {
+        const item = daysList[i];
+        const dow = item.dayOfWeek;
+        const rowKey = `${pagePrefix}:row_${i}`;
+        const rowSelectedCls = selectedRowId === rowKey ? ' selected-schedule-row' : '';
+
+        const customHolidayLabel = findCustomHolidayForItem(item);
+        if (customHolidayLabel && !(dow === 5 && i + 1 < daysList.length && daysList[i + 1].dayOfWeek === 6)) {
+          const dKey = `${rowKey}:d`;
+          const hKey = `${rowKey}:custom_holiday`;
+          const dHtml = `<td ${editableAttrWithClass(dKey, 'narrow-cell date-col-protected', null)}>${getEditedOrDefault(dKey, `<strong>${esc(item.dayName)}</strong><br>${esc(item.dateStr)}`, false)}</td>`;
+          const exactRow = renderExactPastedRowIfAny(rowKey, dHtml);
+          if (exactRow) {
+            rowsHtml += exactRow;
+          } else {
+            rowsHtml += `
+              <tr data-schedule-row-id="${rowKey}" class="${rowSelectedCls.trim()}">
+                ${dHtml}
+                <td colspan="${mergeSpan}" ${editableAttrWithClass(hKey, 'merged-holiday', null)}>${getEditedOrDefault(hKey, esc(customHolidayLabel), false)}</td>
+              </tr>
+            `;
+          }
+        } else if (dow === 5 && i + 1 < daysList.length && daysList[i + 1].dayOfWeek === 6) {
+          const nextItem = daysList[i + 1];
+          const d1Key = `${rowKey}:d1`;
+          const d2Key = `${rowKey}:d2`;
+          const hKey = `${rowKey}:holiday2`;
+          const d1Html = `<td ${editableAttrWithClass(d1Key, 'narrow-cell date-col-protected', null)}>${getEditedOrDefault(d1Key, `<strong>${esc(item.dayName)}</strong><br>${esc(item.dateStr)}`, false)}</td>`;
+          const d2Html = `<td ${editableAttrWithClass(d2Key, 'narrow-cell date-col-protected', null)}>${getEditedOrDefault(d2Key, `<strong>${esc(nextItem.dayName)}</strong><br>${esc(nextItem.dateStr)}`, false)}</td>`;
+          const exactRow = renderExactPastedRowIfAny(rowKey, d1Html);
+          if (exactRow) {
+            rowsHtml += exactRow;
+            rowsHtml += `<tr>${d2Html}</tr>`;
+          } else {
+            rowsHtml += `
+              <tr data-schedule-row-id="${rowKey}" class="${rowSelectedCls.trim()}">
+                ${d1Html}
+                <td colspan="${mergeSpan}" rowspan="2" ${editableAttrWithClass(hKey, 'merged-holiday', null)}>${getEditedOrDefault(hKey, 'সাপ্তাহিক সরকারী ছুটি', false)}</td>
+              </tr>
+              <tr>
+                ${d2Html}
+              </tr>
+            `;
+          }
+          i++;
+        } else if (dow === 5 || dow === 6) {
+          const dKey = `${rowKey}:d`;
+          const hKey = `${rowKey}:holiday1`;
+          const dHtml = `<td ${editableAttrWithClass(dKey, 'narrow-cell date-col-protected', null)}>${getEditedOrDefault(dKey, `<strong>${esc(item.dayName)}</strong><br>${esc(item.dateStr)}`, false)}</td>`;
+          const exactRow = renderExactPastedRowIfAny(rowKey, dHtml);
+          if (exactRow) {
+            rowsHtml += exactRow;
+          } else {
+            rowsHtml += `
+              <tr data-schedule-row-id="${rowKey}" class="${rowSelectedCls.trim()}">
+                ${dHtml}
+                <td colspan="${mergeSpan}" ${editableAttrWithClass(hKey, 'merged-holiday', null)}>${getEditedOrDefault(hKey, 'সাপ্তাহিক সরকারী ছুটি', false)}</td>
+              </tr>
+            `;
+          }
+        } else if (dow === 1) {
+          const dKey = `${rowKey}:d`;
+          const aKey = `${rowKey}:mon`;
+          const dHtml = `<td ${editableAttrWithClass(dKey, 'narrow-cell date-col-protected', null)}>${getEditedOrDefault(dKey, `<strong>${esc(item.dayName)}</strong><br>${esc(item.dateStr)}`, false)}</td>`;
+          const exactRow = renderExactPastedRowIfAny(rowKey, dHtml);
+          if (exactRow) {
+            rowsHtml += exactRow;
+          } else {
+            rowsHtml += `
+              <tr data-schedule-row-id="${rowKey}" class="${rowSelectedCls.trim()}">
+                ${dHtml}
+                <td colspan="${mergeSpan}" ${editableAttrWithClass(aKey, 'merged-activity', null)}>${getEditedOrDefault(aKey, esc(tueActivity), false)}</td>
+              </tr>
+            `;
+          }
+        } else if (dow === 2) {
+          const dKey = `${rowKey}:d`;
+          const aKey = `${rowKey}:tue`;
+          const dHtml = `<td ${editableAttrWithClass(dKey, 'narrow-cell date-col-protected', null)}>${getEditedOrDefault(dKey, `<strong>${esc(item.dayName)}</strong><br>${esc(item.dateStr)}`, false)}</td>`;
+          const exactRow = renderExactPastedRowIfAny(rowKey, dHtml);
+          if (exactRow) {
+            rowsHtml += exactRow;
+          } else {
+            rowsHtml += `
+              <tr data-schedule-row-id="${rowKey}" class="${rowSelectedCls.trim()}">
+                ${dHtml}
+                <td colspan="${mergeSpan}" ${editableAttrWithClass(aKey, 'merged-activity', null)}>${getEditedOrDefault(aKey, esc(wedActivity), false)}</td>
+              </tr>
+            `;
+          }
+        } else if (gPtr >= groupsData.length) {
+          const dKey = `${rowKey}:d`;
+          const aKey = `${rowKey}:extra_mon`;
+          const dHtml = `<td ${editableAttrWithClass(dKey, 'narrow-cell date-col-protected', null)}>${getEditedOrDefault(dKey, `<strong>${esc(item.dayName)}</strong><br>${esc(item.dateStr)}`, false)}</td>`;
+          const exactRow = renderExactPastedRowIfAny(rowKey, dHtml);
+          if (exactRow) {
+            rowsHtml += exactRow;
+          } else {
+            rowsHtml += `
+              <tr data-schedule-row-id="${rowKey}" class="${rowSelectedCls.trim()}">
+                ${dHtml}
+                <td colspan="${mergeSpan}" ${editableAttrWithClass(aKey, 'merged-activity', null)}>${getEditedOrDefault(aKey, esc(tueActivity), false)}</td>
+              </tr>
+            `;
+          }
+        } else {
+          const gMorning = groupsData[gPtr];
+          const gNoon = groupsData[gPtr + 1] || groupsData[gPtr];
+          gPtr += 2;
+
+          const rowMerges = cellMerges[rowKey] || {};
+          let cells = [];
+          let colIdx = 0;
+          while (colIdx < columnsData.length) {
+            const span = Math.min(rowMerges[colIdx] || 1, columnsData.length - colIdx);
+            const col = columnsData[colIdx];
+            const renderedTd = renderCellByType(col, item, gMorning, gNoon, slot3Text, rowKey, colIdx, span);
+            if (col.type === 'date' || colIdx === 0) {
+              cells.push(renderedTd.replace('class="', 'class="date-col-protected '));
+            } else {
+              cells.push(renderedTd);
+            }
+            colIdx += span;
+          }
+          const dateCellFirst = cells[0] || '';
+          const restCells = cells.slice(1).join('');
+          const exactRow = renderExactPastedRowIfAny(rowKey, dateCellFirst);
+          if (exactRow) {
+            rowsHtml += exactRow;
+          } else {
+            rowsHtml += `<tr data-schedule-row-id="${rowKey}" class="${rowSelectedCls.trim()}">${dateCellFirst}${restCells}</tr>`;
+          }
+        }
+      }
+
+      const titleKey = `${pagePrefix}:sheetTitle`;
+
+      return {
+        nextGroupIdx: gPtr,
+        html: `
+          <div class="sheet-title" ${editableAttr(titleKey, null)}>${getEditedOrDefault(titleKey, 'উপসহকারী কৃষি কর্মকর্তার পাক্ষিক ভ্রমনসূচী', false)}</div>
+          <div class="sheet-meta-grid">
+            <div class="meta-line">
+              <span>উপসহকারী কৃষি কর্মকর্তার নামঃ <span ${editableAttr('meta:saoName', null)}>${getEditedOrDefault('meta:saoName', esc(saoName), false)}</span></span>
+              <span class="center-align">পক্ষঃ <span ${editableAttr('meta:fortnight', null)}>${getEditedOrDefault('meta:fortnight', esc(fortnight), false)}</span></span>
+              <span class="right-align">মাসঃ <span ${editableAttr('meta:monthName', null)}>${getEditedOrDefault('meta:monthName', esc(monthName), false)}</span></span>
+            </div>
+            <div class="meta-line">
+              <span>মোবাইল নম্বরঃ <span ${editableAttr('meta:mobileNo', null)}>${getEditedOrDefault('meta:mobileNo', esc(mobileNo), false)}</span></span>
+              <span class="center-align">তারিখঃ <span ${editableAttr('meta:dateRange', null)}>${getEditedOrDefault('meta:dateRange', esc(dateRange), false)}</span></span>
+              <span class="right-align">ব্লকঃ <span ${editableAttr('meta:blockName', null)}>${getEditedOrDefault('meta:blockName', esc(blockName), false)}</span></span>
+            </div>
+            <div class="meta-line">
+              <span>ইউনিয়নঃ <span ${editableAttr('meta:unionName', null)}>${getEditedOrDefault('meta:unionName', esc(unionName), false)}</span>,</span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
+          <table class="tour-table">
+            ${buildTableHeaderHtml(widths, pagePrefix, weekTitle)}
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          ${showFooter ? `
+            <div class="sig-row">
+              <span ${editableAttr('sig:left', null)}>${getEditedOrDefault('sig:left', esc(leftSig), false)}</span>
+              <span ${editableAttr('sig:right', null)}>${getEditedOrDefault('sig:right', esc(rightSig === 'দাখিলকারী এসএএওর স্বাক্ষর ও তারিখ' ? 'এসএএও এর স্বাক্ষর ও তারিখ' : rightSig), false)}</span>
+            </div>
+          ` : ''}
+        `
+      };
+    }
+
+    function renderPreview() {
+      const allDates = generateDates();
+      const week1Dates = allDates.slice(0, 7);
+      const week2Dates = allDates.slice(7);
+
+      const page1 = buildWeekSheet('১ম সপ্তাহ', week1Dates, 0, false, 'p1');
+      const page2 = buildWeekSheet('২য় সপ্তাহ', week2Dates, page1.nextGroupIdx, true, 'p2');
+
+      document.getElementById('previewContainer').innerHTML = `
+        <div id="previewZoomWrapper" class="preview-zoom-wrapper">
+          <div class="a4-landscape page-1">${page1.html}</div>
+          <div class="a4-landscape page-2">${page2.html}</div>
+        </div>
+      `;
+      updateMergeToolbarUI();
+      updateRowCutPasteUI();
+      applyZoom();
+    }
+
+    function saveStateOnly() {
+      const state = {
+        saoName: document.getElementById('saoName').value,
+        mobileNo: document.getElementById('mobileNo').value,
+        unionName: document.getElementById('unionName').value,
+        blockName: document.getElementById('blockName').value,
+        monthName: document.getElementById('monthName').value,
+        fortnight: document.getElementById('fortnight').value,
+        yearText: document.getElementById('yearText').value,
+        dateRange: document.getElementById('dateRange').value,
+        masterTopic: document.getElementById('masterTopic').value,
+        slot3Text: document.getElementById('slot3Text').value,
+        tueActivity: document.getElementById('tueActivity').value,
+        wedActivity: document.getElementById('wedActivity').value,
+        leftSig: document.getElementById('leftSig').value,
+        rightSig: document.getElementById('rightSig').value,
+        columnsData,
+        groupsData,
+        customEdits,
+        cellMerges,
+        customHolidays,
+        isColSectionHidden,
+        isGroupSectionHidden
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function saveAndRender() {
+      saveStateOnly();
+      renderPreview();
+      recordHistorySnapshot();
+    }
+
+    function loadSavedData() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.saoName !== undefined) document.getElementById('saoName').value = s.saoName;
+        if (s.mobileNo !== undefined) document.getElementById('mobileNo').value = s.mobileNo;
+        if (s.unionName !== undefined) document.getElementById('unionName').value = s.unionName;
+        if (s.blockName !== undefined) document.getElementById('blockName').value = s.blockName;
+        if (s.monthName !== undefined) document.getElementById('monthName').value = s.monthName;
+        if (s.fortnight !== undefined) document.getElementById('fortnight').value = s.fortnight;
+        if (s.yearText !== undefined) document.getElementById('yearText').value = s.yearText;
+        if (s.dateRange !== undefined) document.getElementById('dateRange').value = s.dateRange;
+        if (Array.isArray(s.columnsData) && s.columnsData.length >= 2) {
+          columnsData = s.columnsData;
+        }
+        if (Array.isArray(s.groupsData) && s.groupsData.length === 12) {
+          groupsData = s.groupsData;
+        }
+        if (s.masterTopic !== undefined) {
+          document.getElementById('masterTopic').value = s.masterTopic;
+          groupsData.forEach(g => { g.topic = s.masterTopic; });
+        }
+        if (s.slot3Text !== undefined) document.getElementById('slot3Text').value = s.slot3Text;
+        if (s.tueActivity !== undefined) {
+          if (s.tueActivity === 'উপজেলা কৃষি অফিসে আনুষ্ঠানিক প্রশিক্ষণ ও কনফারেন্স') {
+            document.getElementById('tueActivity').value = 'ইউডিসি, কৃষক সভা/প্রদর্শনী স্থাপন, পরিদর্শন / কৃষি পরামর্শ কেন্দ্র';
+          } else {
+            document.getElementById('tueActivity').value = s.tueActivity;
+          }
+        }
+        if (s.wedActivity !== undefined && s.wedActivity !== '') {
+          if (s.wedActivity === 'ইউডিসি কৃষক সভা এবং প্রকল্প কাজ/প্রদর্শনী স্থাপন/অন্যান্য' || s.wedActivity === 'মঙ্গলবারে, উপজেলা কৃষি অফিসে সাপ্তাহিক প্রশিক্ষণ/অধিবেশন/কনফারেন্স') {
+            document.getElementById('wedActivity').value = 'উপজেলা কৃষি অফিসে সাপ্তাহিক প্রশিক্ষণ/অধিবেশন/কনফারেন্স';
+          } else {
+            document.getElementById('wedActivity').value = s.wedActivity;
+          }
+        }
+        if (s.leftSig !== undefined) document.getElementById('leftSig').value = s.leftSig;
+        if (s.rightSig !== undefined) {
+          document.getElementById('rightSig').value = s.rightSig === 'দাখিলকারী এসএএওর স্বাক্ষর ও তারিখ'
+            ? 'এসএএও এর স্বাক্ষর ও তারিখ'
+            : s.rightSig;
+        }
+        if (s.customEdits && typeof s.customEdits === 'object') {
+          customEdits = s.customEdits;
+          Object.keys(customEdits).forEach(k => {
+            if (typeof customEdits[k] === 'string' && customEdits[k].startsWith('মঙ্গলবারে,')) {
+              customEdits[k] = customEdits[k].replace(/^মঙ্গলবারে,\s*/, '');
+            }
+            if (typeof customEdits[k] === 'string' && customEdits[k] === 'উপজেলা কৃষি অফিসে আনুষ্ঠানিক প্রশিক্ষণ ও কনফারেন্স') {
+              customEdits[k] = 'ইউডিসি, কৃষক সভা/প্রদর্শনী স্থাপন, পরিদর্শন / কৃষি পরামর্শ কেন্দ্র';
+            }
+          });
+          if (customEdits['sig:right'] === 'দাখিলকারী এসএএওর স্বাক্ষর ও তারিখ') {
+            customEdits['sig:right'] = 'এসএএও এর স্বাক্ষর ও তারিখ';
+          }
+        }
+        if (s.cellMerges && typeof s.cellMerges === 'object') {
+          cellMerges = s.cellMerges;
+        }
+        if (typeof s.isColSectionHidden === 'boolean') {
+          isColSectionHidden = s.isColSectionHidden;
+        }
+        if (typeof s.isGroupSectionHidden === 'boolean') {
+          isGroupSectionHidden = s.isGroupSectionHidden;
+        }
+        if (Array.isArray(s.customHolidays)) {
+          customHolidays = s.customHolidays;
+        }
+      } catch (e) {}
+    }
+
+    function loadSampleData() {
+      localStorage.removeItem(STORAGE_KEY);
+      customEdits = {};
+      customHolidays = [];
+      selectedRowId = null;
+      cutRowPayload = null;
+      cellMerges = {};
+      activeCellInfo = null;
+      isColSectionHidden = false;
+      isGroupSectionHidden = false;
+      applyColumnSectionVisibility();
+      applyGroupSectionVisibility();
+      document.getElementById('saoName').value = '';
+      document.getElementById('mobileNo').value = '';
+      document.getElementById('unionName').value = '';
+      document.getElementById('blockName').value = '';
+      document.getElementById('monthName').value = 'ডিসেম্বর';
+      document.getElementById('fortnight').value = '১ম';
+      document.getElementById('yearText').value = '২০২৬';
+      document.getElementById('dateRange').value = '০১/১২/২০২৬ - ১৫/১২/২০২৬';
+      document.getElementById('masterTopic').value = defaultTopic;
+      columnsData = JSON.parse(JSON.stringify(defaultColumns));
+      groupsData = JSON.parse(JSON.stringify(defaultGroups));
+      buildColumnsManager();
+      buildGroupInputs();
+      saveAndRender();
+    }
+
+    function clearAllFields() {
+      customEdits = {};
+      cellMerges = {};
+      activeCellInfo = null;
+      ['saoName', 'mobileNo', 'unionName', 'blockName', 'dateRange'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      groupsData = groupsData.map((g, idx) => ({
+        label: `কৃষক গ্রুপ - ${toBn(idx + 1)}`,
+        nameAddr: '',
+        mobile: '',
+        topic: document.getElementById('masterTopic').value
+      }));
+      buildGroupInputs();
+      saveAndRender();
+    }
+
+    function triggerCleanPrint() {
+      syncAllActivePreviewEdits();
+      saveAndRender();
+      let printStyle = document.getElementById('dynamic-landscape-print-style');
+      if (!printStyle) {
+        printStyle = document.createElement('style');
+        printStyle.id = 'dynamic-landscape-print-style';
+        document.head.appendChild(printStyle);
+      }
+      printStyle.textContent = '@page { size: A4 landscape; margin: 0.5in 0.5in 0.4in 0.5in; } @media print { @page { size: A4 landscape; margin: 0.5in 0.5in 0.4in 0.5in; } html, body { width: 297mm !important; min-width: 297mm !important; max-width: 297mm !important; } }';
+      document.body.classList.add('printing-only');
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('printing-only');
+          applyZoom();
+        }, 600);
+      }, 200);
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-only');
+      applyZoom();
+    });
+
+    loadSavedData();
+    applyColumnSectionVisibility();
+    applyGroupSectionVisibility();
+    buildColumnsManager();
+    buildHolidaysManager();
+    buildGroupInputs();
+    const masterTopicEl = document.getElementById('masterTopic');
+    if (masterTopicEl) {
+      ['input', 'keyup', 'change', 'cut'].forEach(ev => {
+        masterTopicEl.addEventListener(ev, onMasterTopicInput);
+      });
+      masterTopicEl.addEventListener('paste', () => setTimeout(onMasterTopicInput, 0));
+    }
+    renderPreview();
+    recordHistorySnapshot();
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        if (e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          if (document.activeElement && document.activeElement.isContentEditable) return;
+          e.preventDefault();
+          undoAction();
+        } else if (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey)) {
+          if (document.activeElement && document.activeElement.isContentEditable) return;
+          e.preventDefault();
+          redoAction();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
